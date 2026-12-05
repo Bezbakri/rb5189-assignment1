@@ -1,6 +1,6 @@
 import subprocess
 
-import main
+import rb5189_sscs_assignment.main
 
 
 def test_verification_missing_args():
@@ -10,7 +10,7 @@ def test_verification_missing_args():
     result1 = subprocess.run(
         [
             "python",
-            "main.py",
+            "src/rb5189_sscs_assignment/main.py",
             "--consistency",
             "--tree-size",
             tree_size,
@@ -25,7 +25,7 @@ def test_verification_missing_args():
     result2 = subprocess.run(
             [
                 "python",
-                "main.py",
+                "src/rb5189_sscs_assignment/main.py",
                 "--consistency",
                 "--tree-id",
                 tree_id,
@@ -40,7 +40,7 @@ def test_verification_missing_args():
     result3 = subprocess.run(
             [
                 "python",
-                "main.py",
+                "src/rb5189_sscs_assignment/main.py",
                 "--consistency",
                 "--tree-id",
                 tree_id,

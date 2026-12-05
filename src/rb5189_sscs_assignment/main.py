@@ -1,6 +1,7 @@
 import argparse
-from util import extract_public_key, verify_artifact_signature
-from merkle_proof import (
+
+from rb5189_sscs_assignment.util import extract_public_key, verify_artifact_signature
+from rb5189_sscs_assignment.merkle_proof import (
     DefaultHasher,
     verify_consistency,
     verify_inclusion,
