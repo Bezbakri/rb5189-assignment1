@@ -1,4 +1,4 @@
-from main import get_verification_proof
+from rb5189_sscs_assignment.main import get_verification_proof
 
 def test_invalid_log_index():
     log_index = "30000000000"

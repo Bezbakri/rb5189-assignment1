@@ -1,6 +1,6 @@
 import subprocess
 
-import main
+import rb5189_sscs_assignment.main
 
 
 def test_verification_tree_too_big():
@@ -10,7 +10,7 @@ def test_verification_tree_too_big():
     result = subprocess.run(
         [
             "python",
-            "main.py",
+            "src/rb5189_sscs_assignment/main.py",
             "--consistency",
             "--tree-id",
             tree_id,

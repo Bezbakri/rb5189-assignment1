@@ -1,6 +1,6 @@
 import pytest
 
-from main import get_log_entry
+from rb5189_sscs_assignment.main import get_log_entry
 
 
 def test_neg_log_index():

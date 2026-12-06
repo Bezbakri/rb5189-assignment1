@@ -1,13 +1,13 @@
 import subprocess
 
-import main
+import rb5189_sscs_assignment.main
 
 
 def test_good_inclusion():
     log_index = "3042934851"
     art_file = "artifact.md"
     result = subprocess.run(
-        ["python", "main.py", "--inclusion", log_index, "--artifact", art_file],
+        ["python", "src/rb5189_sscs_assignment/main.py", "--inclusion", log_index, "--artifact", art_file],
         capture_output=True,
         text=True,
     )

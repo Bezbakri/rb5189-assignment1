@@ -32,6 +32,14 @@ options:
                         Root hash for consistency proof
 ```
 
+Functions:
+
+- main.get_log_entry(log_index, debug=False): Gets the Rekor log entry given the log index
+- main.inclusion(log_index, artifact_filepath, debug=False): Given the Rekor log index and artifact file path, verifies if the given file matches the file on Rekor
+- main.get_latest_checkpoint(debug=False): Gets the latest checkpoint from Rekor
+- main.consistency(prev_checkpoint, debug=False): Given a dictionary of the previous checkpoint (with TreeID: str, TreeSize: int, and rootHash: str), checks if it is consistent with the latest checkpoint in Rekor
+
+
 ## Development Instructions
 
 In order to add features to this project, please create a fork and use a pull request in order to push changes to the project.
