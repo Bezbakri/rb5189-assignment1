@@ -7,10 +7,11 @@ authors = [
 ]
 license = "MIT"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.13, <4"
 dependencies = [
     "requests (>=2.34.2,<3.0.0)",
-    "cryptography (>=51.0.1,<52.0.0)"
+    "cryptography (>=51.0.1,<52.0.0)",
+    "cyclonedx-bom (>=9.0.2,<10.0.0)"
     
 ]
 
@@ -18,6 +19,7 @@ dependencies = [
 "Homepage" = "https://github.com/Bezbakri/rb5189-assignment1"
 
 [tool.poetry]
+name = "rb5189_sscs_assignment"
 exclude = ["tests/*"]
 
 
