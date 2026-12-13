@@ -1,0 +1,35 @@
+name: Continuous Integration file
+
+on:
+    push:
+
+jobs:
+    testing:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out the repository to the runner
+              uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0
+            - name: TruffleHog secrets scan
+              uses: trufflesecurity/trufflehog@main
+              with:
+                  extra_args: --results=verified,unknown
+            - name: Set up Python
+              uses: actions/setup-python@v6
+              with:
+                  python-version: "3.13"
+            - name: Install Poetry
+              run: python -m pip install poetry
+            - name: Install dependencies
+              run: poetry install
+            - name: Black format check
+              run: poetry run black --check src/rb5189_sscs_assignment
+            - name: Flake8 test
+              run: poetry run flake8 src/rb5189_sscs_assignment
+            - name: mypy test
+              run: poetry run mypy src/rb5189_sscs_assignment
+            - name: bandit test
+              run: poetry run bandit -r src/rb5189_sscs_assignment
+            - name: Pytest coverage
+              run: poetry run pytest --cov=src/rb5189_sscs_assignment --cov-report=term-missing

@@ -219,3 +219,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Sbom stuff
+sbom.json
+sbom.attestation.json

@@ -1,13 +1,12 @@
 import subprocess
-
-import rb5189_sscs_assignment.main
+import sys
 
 
 def test_bad_signature():
     bad_log_index = "3042934852"
     art_file = "artifact.md"
     result = subprocess.run(
-        ["python", "src/rb5189_sscs_assignment/main.py", "--inclusion", bad_log_index, "--artifact", art_file],
+        [sys.executable, "-m", "coverage", "run", "--parallel-mode", "src/rb5189_sscs_assignment/main.py", "--inclusion", bad_log_index, "--artifact", art_file],
         capture_output=True,
         text=True,
     )

@@ -1,13 +1,12 @@
 import subprocess
-
-import rb5189_sscs_assignment.main
+import sys
 
 
 
 def test_missing_artifact():
     log_index = "3042934851"
     result = subprocess.run(
-        ["python", "src/rb5189_sscs_assignment/main.py", "--inclusion", log_index],
+        [sys.executable, "-m", "coverage", "run", "--parallel-mode", "src/rb5189_sscs_assignment/main.py", "--inclusion", log_index],
         capture_output=True,
         text=True,
     )
