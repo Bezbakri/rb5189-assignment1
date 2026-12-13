@@ -2,8 +2,7 @@ import sys
 import json
 from jsonschema import validate
 import subprocess
-
-import rb5189_sscs_assignment.main
+import sys
 
 
 checkpoint_schema = {
@@ -20,7 +19,7 @@ checkpoint_schema = {
 
 
 def test_checkpoint():
-    result = subprocess.run(["python", "src/rb5189_sscs_assignment/main.py", "-c"], capture_output=True, text=True)
+    result = subprocess.run([sys.executable, "-m", "coverage", "run", "--parallel-mode", "src/rb5189_sscs_assignment/main.py", "-c"], capture_output=True, text=True)
     output = result.stdout
     data = json.loads(output)
 

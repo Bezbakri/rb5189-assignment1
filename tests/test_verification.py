@@ -1,6 +1,5 @@
 import subprocess
-
-import rb5189_sscs_assignment.main
+import sys
 
 
 def test_verification():
@@ -9,7 +8,8 @@ def test_verification():
     root_hash = "aa9f28964e1205576a05cbc6b66222124142b9fb15d803f55d8cbb1d74e766d7"
     result = subprocess.run(
         [
-            "python",
+            sys.executable,
+            "-m", "coverage", "run", "--parallel-mode",
             "src/rb5189_sscs_assignment/main.py",
             "--consistency",
             "--tree-id",

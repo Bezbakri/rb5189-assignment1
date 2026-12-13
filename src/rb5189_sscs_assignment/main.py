@@ -1,6 +1,7 @@
 import argparse
 
-from rb5189_sscs_assignment.util import extract_public_key, verify_artifact_signature
+from rb5189_sscs_assignment.util import extract_public_key
+from rb5189_sscs_assignment.util import verify_artifact_signature
 from rb5189_sscs_assignment.merkle_proof import (
     DefaultHasher,
     verify_consistency,
@@ -114,21 +115,34 @@ def consistency(prev_checkpoint, debug=False):
         print("Empty prev checkpoint!")
         return
     latest_checkpoint = get_latest_checkpoint()
-    latest_root_hash = latest_checkpoint["rootHash"]
-    latest_tree_size = latest_checkpoint["treeSize"]
     # latest_tree_id = latest_checkpoint["treeID"]
     prev_root_hash = prev_checkpoint["rootHash"]
     prev_tree_size = prev_checkpoint["treeSize"]
-    # prev_tree_id = prev_checkpoint["treeID"]
-    if prev_tree_size > latest_tree_size:
+    prev_tree_id = prev_checkpoint["treeID"]
+    trees = [latest_checkpoint] + latest_checkpoint.get("inactiveShards", [])
+
+    matching_tree = next(
+        (tree for tree in trees if str(tree["treeID"]) == prev_tree_id),
+        None,
+    )
+
+    if matching_tree is None:
+        raise ValueError(f"Tree ID {prev_tree_id} not found in Rekor response")
+    matching_root_hash = matching_tree["rootHash"]
+    matching_tree_size = matching_tree["treeSize"]
+    if prev_tree_size > matching_tree_size:
         print("Previous size cannot be bigger than latest size")
         return
-    if prev_tree_size == latest_tree_size:
+    if prev_tree_size == matching_tree_size:
         proof = []
     else:
         proof_req = requests.get(
             "https://rekor.sigstore.dev/api/v1/log/proof",
-            params={"firstSize": prev_tree_size, "lastSize": latest_tree_size},
+            params={
+                "firstSize": prev_tree_size,
+                "lastSize": matching_tree_size,
+                "treeID": prev_tree_id,
+            },
             timeout=30,
         )
         if proof_req.status_code == 200:
@@ -141,10 +155,10 @@ def consistency(prev_checkpoint, debug=False):
     verify_consistency(
         DefaultHasher,
         prev_tree_size,
-        latest_tree_size,
+        matching_tree_size,
         proof,
         prev_root_hash,
-        latest_root_hash,
+        matching_root_hash,
     )
     print("Consistency verification successful")
 
