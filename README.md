@@ -43,3 +43,9 @@ Functions:
 ## Development Instructions
 
 In order to add features to this project, please create a fork and use a pull request in order to push changes to the project.
+
+[![Build](https://github.com/Bezbakri/rb5189-assignment1/actions/workflows/cd.yml/badge.svg)](https://github.com/Bezbakri/rb5189-assignment1/actions/workflows/cd.yml)
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Bezbakri/rb5189-assignment1/badge)](https://scorecard.dev/viewer/?uri=github.com/Bezbakri/rb5189-assignment1)
+
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18126/badge)](https://www.bestpractices.dev/projects/18126)
